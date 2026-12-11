@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><body style="margin:0">
+<div id="mainMenu" style="display:block">menu</div>
+<canvas id="gameCanvas" width="800" height="600"></canvas>
+<script>
+// Stand-in for the game's loop: same shape as moomoo's (requestAnimFrame, Date.now()).
+var ctx = document.getElementById('gameCanvas').getContext('2d'), n = 0, moves = 0;
+window.requestAnimFrame = window.requestAnimationFrame;  // the game assigns this; the pacer ignores it
+window.__frames = 0;
+document.getElementById('gameCanvas').addEventListener('mousemove', function(){ moves++; window.__gameMoves = moves; });
+function loop(){ n++; window.__frames++; ctx.fillStyle = 'hsl(' + (n % 360) + ',60%,40%)'; ctx.fillRect(0,0,800,600); requestAnimFrame(loop); }
+loop();
+</script></body></html>

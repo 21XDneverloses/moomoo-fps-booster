@@ -1,0 +1,14 @@
+{
+  "name": "moomoo-fps-booster",
+  "version": "1.0.0",
+  "description": "The FPS Booster and Gameplay Optimizer from MooMoo Client, on their own",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/smoke.js"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0"
+  }
+}
